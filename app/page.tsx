@@ -21,7 +21,7 @@ export default function Home() {
             href="/"
             className="text-xl font-bold tracking-tight transition hover:text-green-400"
           >
-            Izan Navarrete Garcia<span className="text-green-400">.</span>
+            Izan Navarrete Garcìa<span className="text-green-400">.</span>
           </a>
 
 
