@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export default function Home() {
   const [language, setLanguage] = useState<"es" | "en">("es");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const isSpanish = language === "es";
 
@@ -11,130 +12,400 @@ export default function Home() {
     <main className="min-h-screen bg-zinc-950 text-white">
 
       {/* NAVBAR */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <nav className="relative mx-auto max-w-6xl px-6 py-6">
 
-        <a
-          href="/"
-          className="text-xl font-bold tracking-tight transition hover:text-green-400"
-        >
-          Izan Navarrete Garcia<span className="text-green-400">.</span>
-        </a>
+        <div className="flex items-center justify-between">
 
-        <div className="flex items-center gap-6">
+          {/* LOGO */}
+          <a
+            href="/"
+            className="text-xl font-bold tracking-tight transition hover:text-green-400"
+          >
+            Izan Navarrete Garcia<span className="text-green-400">.</span>
+          </a>
 
-          {/* NAVEGACIÓN */}
-          <div className="hidden gap-8 text-sm text-zinc-400 sm:flex">
 
-            <a
-              href="#about"
-              className="transition hover:text-white"
-            >
-              {isSpanish ? "Sobre mí" : "About me"}
-            </a>
+          {/* NAVEGACIÓN DESKTOP */}
+          <div className="hidden items-center gap-8 sm:flex">
 
-            <a
-              href="#skills"
-              className="transition hover:text-white"
-            >
-              Skills
-            </a>
+            <div className="flex gap-8 text-sm text-zinc-400">
 
-            <a
-              href="#projects"
-              className="transition hover:text-white"
-            >
-              {isSpanish ? "Proyectos" : "Projects"}
-            </a>
+              <a
+                href="#about"
+                className="transition hover:text-white"
+              >
+                {isSpanish ? "Sobre mí" : "About me"}
+              </a>
 
-            <a
-              href="#contact"
-              className="transition hover:text-white"
-            >
-              {isSpanish ? "Contacto" : "Contact"}
-            </a>
+              <a
+                href="#skills"
+                className="transition hover:text-white"
+              >
+                Skills
+              </a>
+
+              <a
+                href="#projects"
+                className="transition hover:text-white"
+              >
+                {isSpanish ? "Proyectos" : "Projects"}
+              </a>
+
+              <a
+                href="#cv"
+                className="transition hover:text-white"
+              >
+                CV
+              </a>
+
+              <a
+                href="#contact"
+                className="transition hover:text-white"
+              >
+                {isSpanish ? "Contacto" : "Contact"}
+              </a>
+
+            </div>
+
+
+            {/* IDIOMA DESKTOP */}
+            <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-1 text-sm">
+
+              <button
+                onClick={() => setLanguage("es")}
+                className={`rounded-md px-3 py-1.5 transition ${
+                  language === "es"
+                    ? "bg-green-500 text-black"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                ES
+              </button>
+
+              <button
+                onClick={() => setLanguage("en")}
+                className={`rounded-md px-3 py-1.5 transition ${
+                  language === "en"
+                    ? "bg-green-500 text-black"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+
+            </div>
 
           </div>
 
 
-          {/* IDIOMA */}
-          <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-1 text-sm">
-
-            <button
-              onClick={() => setLanguage("es")}
-              className={`rounded-md px-3 py-1.5 transition ${
-                language === "es"
-                  ? "bg-green-500 text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              ES
-            </button>
-
-            <button
-              onClick={() => setLanguage("en")}
-              className={`rounded-md px-3 py-1.5 transition ${
-                language === "en"
-                  ? "bg-green-500 text-black"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              EN
-            </button>
-
-          </div>
+          {/* BOTÓN MENÚ MÓVIL */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-lg border border-zinc-800 p-2 text-zinc-400 transition hover:border-green-400 hover:text-green-400 sm:hidden"
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
 
         </div>
+
+
+        {/* MENÚ MÓVIL */}
+        {menuOpen && (
+          <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:hidden">
+
+            <div className="flex flex-col gap-2">
+
+              <a
+                href="#about"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              >
+                {isSpanish ? "Sobre mí" : "About me"}
+              </a>
+
+              <a
+                href="#skills"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              >
+                Skills
+              </a>
+
+              <a
+                href="#projects"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              >
+                {isSpanish ? "Proyectos" : "Projects"}
+              </a>
+
+              <a
+                href="#cv"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              >
+                CV
+              </a>
+
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              >
+                {isSpanish ? "Contacto" : "Contact"}
+              </a>
+
+
+              {/* IDIOMA MÓVIL */}
+              <div className="mt-2 flex gap-2 border-t border-zinc-800 pt-4">
+
+                <button
+                  onClick={() => {
+                    setLanguage("es");
+                    setMenuOpen(false);
+                  }}
+                  className={`flex-1 rounded-lg px-4 py-2 text-sm transition ${
+                    language === "es"
+                      ? "bg-green-500 text-black"
+                      : "border border-zinc-700 text-zinc-400 hover:border-green-400 hover:text-white"
+                  }`}
+                >
+                  ES
+                </button>
+
+                <button
+                  onClick={() => {
+                    setLanguage("en");
+                    setMenuOpen(false);
+                  }}
+                  className={`flex-1 rounded-lg px-4 py-2 text-sm transition ${
+                    language === "en"
+                      ? "bg-green-500 text-black"
+                      : "border border-zinc-700 text-zinc-400 hover:border-green-400 hover:text-white"
+                  }`}
+                >
+                  EN
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        )}
 
       </nav>
 
 
       {/* HERO */}
-      <section className="px-6 pb-32 pt-24 sm:pt-32">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative overflow-hidden px-6 pb-32 pt-24 sm:pt-32">
 
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-            Game Programmer
-          </p>
+        {/* DECORACIÓN */}
+        <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-green-500/10 blur-3xl" />
 
-          <h1 className="mt-5 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.3fr_0.7fr]">
 
-            {isSpanish
-              ? "Desarrollo videojuegos"
-              : "I develop video games"}
 
-            <span className="text-green-400">
+          {/* TEXTO */}
+          <div>
+
+            {/* DISPONIBILIDAD */}
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/5 px-4 py-2 text-sm text-green-400">
+
+              <span className="h-2 w-2 rounded-full bg-green-400" />
+
               {isSpanish
-                ? " con Unity y C#."
-                : " with Unity and C#."}
-            </span>
+                ? "Disponible para oportunidades"
+                : "Open to opportunities"}
 
-          </h1>
+            </div>
 
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400">
-            {isSpanish
-              ? "Soy programador de videojuegos especializado en desarrollo de gameplay, sistemas y programación con Unity y C#."
-              : "I am a game programmer focused on gameplay development, systems and programming using Unity and C#."}
-          </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+            <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
+              Game Programmer
+            </p>
 
-            <a
-              href="#projects"
-              className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-black transition hover:bg-green-400"
-            >
-              {isSpanish ? "Ver proyectos" : "View projects"}
-            </a>
 
-            <a
-              href="#contact"
-              className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
-            >
-              {isSpanish ? "Contacto" : "Contact"}
-            </a>
+            <h1 className="mt-5 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl">
+
+              {isSpanish
+                ? "Desarrollo videojuegos"
+                : "I develop video games"}
+
+              <span className="text-green-400">
+                {isSpanish
+                  ? " con Unity y C#."
+                  : " with Unity and C#."}
+              </span>
+
+            </h1>
+
+
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400">
+              {isSpanish
+                ? "Soy programador de videojuegos especializado en desarrollo de gameplay, sistemas y programación con Unity y C#."
+                : "I am a game programmer focused on gameplay development, systems and programming using Unity and C#."}
+            </p>
+
+
+            {/* TECNOLOGÍAS */}
+            <div className="mt-6 flex flex-wrap gap-2">
+
+              <span className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400">
+                Unity
+              </span>
+
+              <span className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400">
+                C#
+              </span>
+
+              <span className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400">
+                Gameplay
+              </span>
+
+              <span className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400">
+                Game AI
+              </span>
+
+              <span className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400">
+                Git
+              </span>
+
+            </div>
+
+
+            {/* BOTONES */}
+            <div className="mt-10 flex flex-wrap gap-4">
+
+              <a
+                href="#projects"
+                className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-black transition hover:bg-green-400"
+              >
+                {isSpanish ? "Ver proyectos" : "View projects"}
+              </a>
+
+              <a
+                href="#contact"
+                className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
+              >
+                {isSpanish ? "Contacto" : "Contact"}
+              </a>
+
+            </div>
+
+          </div>
+
+
+          {/* TARJETA VISUAL */}
+          <div className="hidden lg:block">
+
+            <div className="relative rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 shadow-2xl backdrop-blur">
+
+              {/* CABECERA */}
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+
+                <div className="flex gap-2">
+
+                  <span className="h-3 w-3 rounded-full bg-zinc-700" />
+                  <span className="h-3 w-3 rounded-full bg-zinc-700" />
+                  <span className="h-3 w-3 rounded-full bg-green-400" />
+
+                </div>
+
+                <span className="font-mono text-xs text-zinc-600">
+                  game_programmer.cs
+                </span>
+
+              </div>
+
+
+              {/* CÓDIGO */}
+              <div className="mt-6 font-mono text-sm leading-7">
+
+                <p>
+                  <span className="text-purple-400">public class</span>{" "}
+                  <span className="text-green-400">GameProgrammer</span>
+                </p>
+
+                <p className="pl-4">
+                  {"{"}
+                </p>
+
+                <p className="pl-8">
+                  <span className="text-purple-400">string</span>{" "}
+                  role ={" "}
+                  <span className="text-yellow-300">
+                    "Game Programmer"
+                  </span>;
+                </p>
+
+                <p className="pl-8">
+                  <span className="text-purple-400">string</span>{" "}
+                  engine ={" "}
+                  <span className="text-yellow-300">
+                    "Unity"
+                  </span>;
+                </p>
+
+                <p className="pl-8">
+                  <span className="text-purple-400">string</span>{" "}
+                  language ={" "}
+                  <span className="text-yellow-300">
+                    "C#"
+                  </span>;
+                </p>
+
+                <p className="pl-8">
+                  <span className="text-purple-400">bool</span>{" "}
+                  gameplay ={" "}
+                  <span className="text-green-400">
+                    true
+                  </span>;
+                </p>
+
+                <p className="pl-8">
+                  <span className="text-purple-400">bool</span>{" "}
+                  systems ={" "}
+                  <span className="text-green-400">
+                    true
+                  </span>;
+                </p>
+
+                <p className="pl-4">
+                  {"}"}
+                </p>
+
+              </div>
+
+
+              {/* ESTADO */}
+              <div className="mt-6 border-t border-zinc-800 pt-4">
+
+                <div className="flex items-center justify-between text-xs">
+
+                  <span className="text-zinc-500">
+                    STATUS
+                  </span>
+
+                  <span className="flex items-center gap-2 text-green-400">
+
+                    <span className="h-2 w-2 rounded-full bg-green-400" />
+
+                    ONLINE
+
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
+
       </section>
 
 
@@ -355,9 +626,7 @@ export default function Home() {
             <div className="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-3">
 
               <p>
-                • {isSpanish
-                  ? "Player Controllers"
-                  : "Player Controllers"}
+                • Player Controllers
               </p>
 
               <p>
@@ -483,6 +752,67 @@ export default function Home() {
             </div>
 
           </article>
+
+        </div>
+      </section>
+
+
+      {/* CURRICULUM */}
+      <section
+        id="cv"
+        className="border-t border-zinc-900 px-6 py-24"
+      >
+        <div className="mx-auto max-w-6xl">
+
+          <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
+            Curriculum
+          </p>
+
+          <h2 className="mt-3 text-3xl font-bold">
+            {isSpanish
+              ? "Mi CV"
+              : "My Resume"}
+          </h2>
+
+          <p className="mt-4 max-w-2xl text-zinc-400">
+            {isSpanish
+              ? "Puedes descargar mi curriculum en el idioma que prefieras."
+              : "You can download my resume in your preferred language."}
+          </p>
+
+
+          <div className="mt-8 flex flex-wrap gap-4">
+
+            {/* ESPAÑOL */}
+            <a
+              href="/cv/cv-esp.pdf"
+              download
+              className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-black transition hover:bg-green-400"
+            >
+              Español
+            </a>
+
+
+            {/* INGLÉS */}
+            <a
+              href="/cv/cv-eng.pdf"
+              download
+              className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
+            >
+              English
+            </a>
+
+
+            {/* CATALÁN */}
+            <a
+              href="/cv/cv-cat.pdf"
+              download
+              className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
+            >
+              Català
+            </a>
+
+          </div>
 
         </div>
       </section>
