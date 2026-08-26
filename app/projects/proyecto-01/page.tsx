@@ -1,65 +1,103 @@
-export default function ProjectPage() {
+"use client";
+
+import { useState } from "react";
+
+export default function KirbyProject() {
+  const [language, setLanguage] = useState<"es" | "en">("es");
+
+  const isSpanish = language === "es";
+
   return (
     <main className="min-h-screen bg-zinc-950 text-white">
 
-      {/* NAVEGACIÓN */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8">
+      {/* NAVBAR */}
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+
         <a
           href="/"
-          className="text-xl font-bold transition hover:text-green-400"
+          className="text-xl font-bold tracking-tight transition hover:text-green-400"
         >
-          ← Volver
+          Izan Navarrete Garcia<span className="text-green-400">.</span>
         </a>
 
-        <span className="text-sm text-zinc-500">
-          Proyecto 01
-        </span>
-      </nav>
+        <div className="flex items-center gap-6">
 
+          <a
+            href="/"
+            className="hidden text-sm text-zinc-400 transition hover:text-white sm:block"
+          >
+            {isSpanish ? "← Volver al portfolio" : "← Back to portfolio"}
+          </a>
 
-      {/* CABECERA */}
-      <section className="px-6 pb-20 pt-16">
-        <div className="mx-auto max-w-6xl">
+          {/* IDIOMA */}
+          <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-1 text-sm">
 
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-            Unity · C# · Proyecto académico
-          </p>
+            <button
+              onClick={() => setLanguage("es")}
+              className={`rounded-md px-3 py-1.5 transition ${
+                language === "es"
+                  ? "bg-green-500 text-black"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              ES
+            </button>
 
-          <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-7xl">
-            Kirby Adventure
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-xl leading-8 text-zinc-400">
-            Recreación académica de Kirby Adventure desarrollada
-            como proyecto final de curso junto a un equipo de tres
-            desarrolladores.
-          </p>
-
-        </div>
-      </section>
-
-
-      {/* GAMEPLAY */}
-      <section className="px-6">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
-
-          <div className="aspect-video w-full">
-
-            <iframe
-              src="https://drive.google.com/file/d/1pjg7MNmqe5JqMjYHhxykN2QOtz_54zH3/preview"
-              className="h-full w-full"
-              allow="autoplay"
-              allowFullScreen
-              title="Gameplay de Kirby Adventure"
-            />
+            <button
+              onClick={() => setLanguage("en")}
+              className={`rounded-md px-3 py-1.5 transition ${
+                language === "en"
+                  ? "bg-green-500 text-black"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
 
           </div>
 
         </div>
+
+      </nav>
+
+
+      {/* HERO DEL PROYECTO */}
+      <section className="px-6 pb-20 pt-20">
+        <div className="mx-auto max-w-6xl">
+
+          <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
+            Unity · C#
+          </p>
+
+          <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">
+            Kirby Adventure
+          </h1>
+
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
+            {isSpanish
+              ? "Proyecto final de curso desarrollado en equipo utilizando Unity y C#."
+              : "Final course project developed as a team using Unity and C#."}
+          </p>
+
+        </div>
       </section>
 
 
-      {/* INFORMACIÓN DEL PROYECTO */}
+      {/* IMAGEN PRINCIPAL */}
+      <section className="px-6">
+        <div className="mx-auto flex max-w-6xl justify-center rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+
+          <img
+            src="/projects/proyecto-01.jpg"
+            alt="Kirby Adventure"
+            className="max-h-[600px] w-auto max-w-full rounded-xl object-contain"
+          />
+
+        </div>
+      </section>
+
+
+      {/* INFORMACIÓN */}
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-3">
 
@@ -67,42 +105,42 @@ export default function ProjectPage() {
           <div className="md:col-span-2">
 
             <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-              Sobre el proyecto
+              {isSpanish ? "Proyecto" : "Project"}
             </p>
 
             <h2 className="mt-3 text-3xl font-bold">
-              ¿Qué es este proyecto?
+              {isSpanish
+                ? "Sobre el proyecto"
+                : "About the project"}
             </h2>
 
             <p className="mt-6 leading-8 text-zinc-400">
-              Este proyecto consiste en una recreación académica de
-              Kirby Adventure, desarrollada como trabajo final de curso.
-              El objetivo fue reproducir las principales mecánicas,
-              sistemas y experiencias del juego original.
+              {isSpanish
+                ? "Kirby Adventure fue desarrollado como proyecto final de curso por un equipo de tres personas. El objetivo era recrear la experiencia y las principales mecánicas del juego original utilizando Unity."
+                : "Kirby Adventure was developed as a final course project by a team of three. The goal was to recreate the experience and main mechanics of the original game using Unity."}
             </p>
 
-            <p className="mt-4 leading-8 text-zinc-400">
-              El proyecto fue desarrollado por un equipo de tres personas.
-              Mi principal responsabilidad estuvo centrada en la programación,
-              las animaciones y el desarrollo de gran parte de los sistemas
-              del juego.
+            <p className="mt-5 leading-8 text-zinc-400">
+              {isSpanish
+                ? "Durante el desarrollo trabajé principalmente en la programación y en diferentes sistemas necesarios para construir la experiencia de juego."
+                : "During development, I mainly worked on programming and different systems required to build the gameplay experience."}
             </p>
 
           </div>
 
 
-          {/* DATOS DEL PROYECTO */}
-          <div>
+          {/* INFORMACIÓN RÁPIDA */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
 
-            <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-              Información
+            <p className="text-sm font-medium text-green-400">
+              {isSpanish ? "Información" : "Information"}
             </p>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-6 space-y-5 text-sm">
 
               <div>
-                <p className="text-sm text-zinc-500">
-                  Motor
+                <p className="text-zinc-500">
+                  {isSpanish ? "Motor" : "Engine"}
                 </p>
 
                 <p className="mt-1 font-medium">
@@ -110,10 +148,9 @@ export default function ProjectPage() {
                 </p>
               </div>
 
-
               <div>
-                <p className="text-sm text-zinc-500">
-                  Lenguaje
+                <p className="text-zinc-500">
+                  {isSpanish ? "Lenguaje" : "Language"}
                 </p>
 
                 <p className="mt-1 font-medium">
@@ -121,25 +158,23 @@ export default function ProjectPage() {
                 </p>
               </div>
 
-
               <div>
-                <p className="text-sm text-zinc-500">
-                  Rol
+                <p className="text-zinc-500">
+                  {isSpanish ? "Equipo" : "Team"}
                 </p>
 
                 <p className="mt-1 font-medium">
-                  Game Programmer
+                  3 {isSpanish ? "personas" : "people"}
                 </p>
               </div>
 
-
               <div>
-                <p className="text-sm text-zinc-500">
-                  Equipo
+                <p className="text-zinc-500">
+                  {isSpanish ? "Tipo" : "Type"}
                 </p>
 
                 <p className="mt-1 font-medium">
-                  3 desarrolladores
+                  {isSpanish ? "Proyecto académico" : "Academic project"}
                 </p>
               </div>
 
@@ -156,141 +191,99 @@ export default function ProjectPage() {
         <div className="mx-auto max-w-6xl">
 
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-            Programación
+            {isSpanish ? "Mi trabajo" : "My work"}
           </p>
 
           <h2 className="mt-3 text-3xl font-bold">
-            Mi trabajo en el proyecto
+            {isSpanish
+              ? "¿Qué hice en el proyecto?"
+              : "What did I work on?"}
           </h2>
 
-          <p className="mt-6 max-w-3xl leading-8 text-zinc-400">
-            Como Game Programmer del equipo, participé en gran parte
-            del desarrollo técnico del videojuego, desde la programación
-            del jugador y los enemigos hasta los sistemas de gameplay,
-            animaciones y jefes.
+          <p className="mt-5 max-w-3xl leading-7 text-zinc-400">
+            {isSpanish
+              ? "Aunque el proyecto fue desarrollado entre tres personas, la mayor parte de los sistemas de gameplay y programación fueron realizados por mí."
+              : "Although the project was developed by a team of three, I was responsible for most of the gameplay systems and programming."}
           </p>
 
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-
-            {/* PLAYER */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                01
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Jugador" : "Player"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Player Controller
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Desarrollo de la programación del personaje,
-                incluyendo movimiento, controles, interacción
-                y comportamiento durante el gameplay.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Movimiento, controles y diferentes mecánicas del personaje."
+                  : "Movement, controls and different character mechanics."}
               </p>
-
             </div>
 
 
-            {/* ENEMIGOS */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                02
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Enemigos" : "Enemies"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Enemigos
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Programación de enemigos, sus comportamientos,
-                interacciones con el jugador y lógica necesaria
-                para sus diferentes acciones.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Programación y comportamiento de los enemigos."
+                  : "Enemy programming and behaviour."}
               </p>
-
             </div>
 
 
-            {/* BOSS */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                03
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Boss" : "Boss"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Boss
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Desarrollo de la lógica del jefe, sus ataques,
-                comportamiento y sistemas necesarios para
-                controlar el enfrentamiento.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Sistemas y comportamiento del jefe final."
+                  : "Boss systems and behaviour."}
               </p>
-
             </div>
 
 
-            {/* ANIMACIONES */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                04
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Animaciones" : "Animations"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Animaciones
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Implementación y programación de las animaciones
-                necesarias para el jugador, enemigos y diferentes
-                elementos del juego.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Implementación y control de animaciones."
+                  : "Animation implementation and control."}
               </p>
-
             </div>
 
 
-            {/* SISTEMAS */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                05
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Entorno" : "Environment"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Sistemas de gameplay
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Desarrollo de diferentes sistemas necesarios para
-                conectar las mecánicas, personajes, enemigos y
-                elementos del juego.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Elementos interactivos y sistemas del escenario."
+                  : "Interactive elements and environment systems."}
               </p>
-
             </div>
 
 
-            {/* ENTORNO */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 transition hover:border-green-400">
-
-              <p className="text-sm text-green-400">
-                06
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+              <p className="font-semibold">
+                {isSpanish ? "Gameplay" : "Gameplay"}
               </p>
 
-              <h3 className="mt-2 text-xl font-bold">
-                Entorno e interacción
-              </h3>
-
-              <p className="mt-3 leading-7 text-zinc-400">
-                Desarrollo de la lógica necesaria para diferentes
-                elementos del escenario y sus interacciones con
-                el jugador.
+              <p className="mt-2 text-sm text-zinc-500">
+                {isSpanish
+                  ? "Diferentes sistemas que conectan las mecánicas del juego."
+                  : "Different systems connecting the game's mechanics."}
               </p>
-
             </div>
 
           </div>
@@ -299,35 +292,36 @@ export default function ProjectPage() {
       </section>
 
 
-      {/* TECNOLOGÍAS */}
+      {/* GAMEPLAY */}
       <section className="border-t border-zinc-900 px-6 py-24">
         <div className="mx-auto max-w-6xl">
 
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-            Tecnologías
+            Gameplay
           </p>
 
           <h2 className="mt-3 text-3xl font-bold">
-            Herramientas utilizadas
+            {isSpanish
+              ? "Gameplay del proyecto"
+              : "Project gameplay"}
           </h2>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-4 max-w-2xl text-zinc-400">
+            {isSpanish
+              ? "Una muestra del resultado final del proyecto."
+              : "A showcase of the final result of the project."}
+          </p>
 
-            <span className="rounded-lg border border-zinc-800 px-4 py-2">
-              Unity
-            </span>
 
-            <span className="rounded-lg border border-zinc-800 px-4 py-2">
-              C#
-            </span>
+          {/* VIDEO GOOGLE DRIVE */}
+          <div className="mt-10 overflow-hidden rounded-2xl border border-zinc-800 bg-black">
 
-            <span className="rounded-lg border border-zinc-800 px-4 py-2">
-              Git
-            </span>
-
-            <span className="rounded-lg border border-zinc-800 px-4 py-2">
-              GitHub
-            </span>
+            <iframe
+              src="https://drive.google.com/file/d/1pjg7MNmqe5JqMjYHhxykN2QOtz_54zH3/preview"
+              className="aspect-video w-full"
+              allow="autoplay"
+              allowFullScreen
+            />
 
           </div>
 
@@ -335,54 +329,81 @@ export default function ProjectPage() {
       </section>
 
 
-     {/* ENLACES */}
-        <section className="border-t border-zinc-900 px-6 py-24">
-        <div className="mx-auto max-w-6xl text-center">
+      {/* ENLACES */}
+      <section className="border-t border-zinc-900 px-6 py-24">
+        <div className="mx-auto max-w-6xl">
 
-            <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
-            Proyecto
-            </p>
+          <p className="text-sm font-medium uppercase tracking-[0.3em] text-green-400">
+            {isSpanish ? "Enlaces" : "Links"}
+          </p>
 
-            <h2 className="mt-3 text-3xl font-bold">
-            Juega al proyecto
-            </h2>
+          <h2 className="mt-3 text-3xl font-bold">
+            {isSpanish
+              ? "Proyecto y código"
+              : "Project and source code"}
+          </h2>
 
-            <p className="mx-auto mt-4 max-w-2xl text-zinc-400">
-            Puedes descargar la versión jugable para Windows
-            o consultar el código fuente del proyecto.
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-
-            {/* DESCARGAR BUILD */}
-            <a
-                href="https://github.com/a23izanavgar-ctrl/Kirby_adventure_Final/releases/tag/v1.0"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-black transition hover:bg-green-400"
-            >
-                ▶ Descargar juego
-            </a>
+          <div className="mt-8 flex flex-wrap gap-4">
 
             {/* GITHUB */}
             <a
-                href="https://github.com/a23izanavgar-ctrl/Kirby_adventure_Final"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
+              href="https://github.com/izanoideYT/kirby-Adventure.git"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-black transition hover:bg-green-400"
             >
-                GitHub
+              GitHub →
             </a>
 
-            </div>
+
+            {/* DESCARGA */}
+            <a
+              href="https://github.com/izanoideYT/kirby-Adventure/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold transition hover:border-green-400 hover:text-green-400"
+            >
+              {isSpanish
+                ? "Descargar juego"
+                : "Download game"}
+            </a>
+
+          </div>
 
         </div>
-        </section>
+      </section>
+
+
+      {/* VOLVER */}
+      <section className="px-6 pb-16">
+        <div className="mx-auto max-w-6xl">
+
+          <a
+            href="/"
+            className="text-sm text-zinc-500 transition hover:text-green-400"
+          >
+            ← {isSpanish ? "Volver al portfolio" : "Back to portfolio"}
+          </a>
+
+        </div>
+      </section>
 
 
       {/* FOOTER */}
-      <footer className="border-t border-zinc-900 px-6 py-8 text-center text-sm text-zinc-500">
-        © 2026 Izan Navarrete Garcia
+      <footer className="border-t border-zinc-900 px-6 py-8">
+
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+
+          <p>
+            © 2026 Izan Navarrete
+          </p>
+
+          <p>
+            Game Programmer · Unity · C#
+          </p>
+
+        </div>
+
       </footer>
 
     </main>
